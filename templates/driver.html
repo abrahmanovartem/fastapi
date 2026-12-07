@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Кабинет водителя — Попутъ{% endblock %}
+{% block content %}
+<div class="g12">
+  <div class="card pad span8">
+    <h2 class="title" style="margin-bottom:12px;">Создание поездки</h2>
+    <form id="trip-form">
+      <div class="g12">
+        <div class="span6">
+          <span class="label">Откуда (город)</span>
+          <input class="input" name="from_city" data-test="from_city" value="Уфа" required>
+        </div>
+        <div class="span6">
+          <span class="label">Куда (город)</span>
+          <input class="input" name="to_city" data-test="to_city" value="Казань" required>
+        </div>
+        <div class="span6">
+          <span class="label">Дата и время выезда</span>
+          <input class="input" type="datetime-local" name="departure_at" data-test="date_out" required>
+        </div>
+        <div class="span3">
+          <span class="label">Свободных мест</span>
+          <input class="input" type="number" name="seats_total" min="1" max="8" value="3" data-test="seats">
+        </div>
+        <div class="span3">
+          <span class="label">Цена за место, ₽</span>
+          <input class="input" type="number" name="price" min="0" value="900" data-test="price">
+        </div>
+        <div class="span4">
+          <span class="label">Расстояние, км</span>
+          <input class="input" type="number" name="distance_km" value="420" data-test="distance">
+        </div>
+        <div class="span8">
+          <span class="label">Ключевые пункты</span>
+          <input class="input" name="waypoints" value="Октябрьский, Бавлы" data-test="waypoints">
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:14px;">
+        <button class="btn btn-secondary" type="button" id="calc-route" data-test="calc_route">Рассчитать маршрут</button>
+        <button class="btn btn-primary" type="submit" data-test="publish">Опубликовать</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card pad span4">
+    <div class="sec">Документы водителя</div>
+    {% if docs %}
+      {% for d in docs %}
+        <div class="row-between" style="padding:6px 0;">
+          <div>{{ d.car_model }} · {{ d.car_plate }}</div>
+          <span class="badge {{ booking_badge(d.status) }}">{{ status_title(d.status) }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">Документы не поданы. Подайте их через API или у администратора.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Мои поездки</h2>
+    {% if trips %}
+      <table class="table">
+        <thead>
+          <tr><th>Маршрут</th><th>Выезд</th><th>Места</th><th>Цена</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for t in trips %}
+          <tr>
+            <td><div class="route">{{ t.from_city }} → {{ t.to_city }}</div>
+                <div class="muted">{{ t.waypoints or t.from_addr }}</div></td>
+            <td>{{ t.departure_at|dt }}</td>
+            <td>{{ t.seats_free }} / {{ t.seats_total }}</td>
+            <td class="price">{{ t.price }} ₽</td>
+            <td><span class="badge {{ booking_badge(t.status) }}">{{ status_title(t.status) }}</span></td>
+            <td>
+              {% if t.status in ('published', 'delayed') %}
+                <button class="btn btn-ghost btn-sm" data-cancel-trip="{{ t.id }}" data-test="cancel_trip">Отменить</button>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">Опубликованных поездок нет.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Поиск поездки — Попутъ{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Поиск поездки</h2>
+    <form class="filters" method="get" action="/">
+      <div>
+        <span class="label">Откуда</span>
+        <input class="input" name="from_city" value="{{ filters.from_city }}" placeholder="Уфа" data-test="from">
+      </div>
+      <div>
+        <span class="label">Куда</span>
+        <input class="input" name="to_city" value="{{ filters.to_city }}" placeholder="Казань" data-test="to">
+      </div>
+      <div>
+        <span class="label">Дата поездки</span>
+        <input class="input" type="date" name="date_from" value="{{ filters.date_from }}" data-test="date">
+      </div>
+      <div>
+        <span class="label">Мест</span>
+        <input class="input" type="number" name="seats" min="1" max="8" value="{{ filters.seats }}" data-test="seats">
+      </div>
+      <button class="btn btn-primary" type="submit" data-test="search">Найти поездку</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="pad">
+    <div class="row-between" style="margin-bottom:10px;">
+      <h2 class="title">Найдено поездок: {{ trips|length }}</h2>
+      <a class="btn btn-ghost btn-sm" href="/">Сбросить фильтры</a>
+    </div>
+    {% if trips %}
+      <table class="table">
+        <thead>
+          <tr><th>Маршрут</th><th>Выезд</th><th>Водитель</th><th>Свободно</th><th>Цена</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for item in trips %}
+          <tr>
+            <td>
+              <div class="route">{{ item.trip.from_city }} → {{ item.trip.to_city }}</div>
+              <div class="muted">{{ item.trip.from_addr }} · {{ item.trip.distance_km }} км{% if item.trip.waypoints %} · через {{ item.trip.waypoints }}{% endif %}</div>
+            </td>
+            <td>{{ item.trip.departure_at|dt }}</td>
+            <td>
+              <div>{{ item.driver.full_name }}</div>
+              <div class="muted">★ {{ '%.1f'|format(item.driver.rating_avg) }} ({{ item.driver.rating_count }}){% if item.car %} · {{ item.car }}{% endif %}</div>
+            </td>
+            <td><span class="badge b-ok">{{ item.trip.seats_free }} мест</span></td>
+            <td class="price">{{ item.trip.price }} ₽</td>
+            <td><a class="btn btn-secondary btn-sm" href="/trip/{{ item.trip.id }}" data-test="open_trip">Открыть</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">Поездки не найдены. Измените фильтры и попробуйте снова.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

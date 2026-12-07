@@ -1,0 +1,15 @@
+services:
+  poput:
+    build: .
+    image: poput:1.0
+    container_name: poput
+    ports:
+      - "8000:8000"
+    environment:
+      POPUT_DB: /data/poput.db
+    volumes:
+      - poput_data:/data
+    restart: unless-stopped
+
+volumes:
+  poput_data:
