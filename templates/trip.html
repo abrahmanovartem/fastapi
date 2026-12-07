@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ trip.from_city }} → {{ trip.to_city }} — Попутъ{% endblock %}
+{% block content %}
+<div class="g12">
+  <div class="card pad span8">
+    <h2 class="title">{{ trip.from_city }} → {{ trip.to_city }}</h2>
+    <p class="muted" style="margin:8px 0 16px;">
+      {{ trip.from_addr }} → {{ trip.to_addr }}
+    </p>
+    <table class="table">
+      <tr><th>Дата и время выезда</th><td>{{ trip.departure_at|dt }}</td></tr>
+      <tr><th>Расстояние</th><td>{{ trip.distance_km }} км</td></tr>
+      {% if trip.waypoints %}<tr><th>Ключевые пункты</th><td>{{ trip.waypoints }}</td></tr>{% endif %}
+      <tr><th>Свободных мест</th><td><span class="badge b-ok">{{ trip.seats_free }} из {{ trip.seats_total }}</span></td></tr>
+      <tr><th>Стоимость места</th><td class="price">{{ trip.price }} ₽</td></tr>
+      <tr><th>Статус</th><td><span class="badge b-info">{{ status_title(trip.status) }}</span></td></tr>
+    </table>
+  </div>
+
+  <div class="card pad span4">
+    <div class="sec">Водитель</div>
+    <div style="display:flex; gap:10px; align-items:center; margin-bottom:14px;">
+      <div class="avatar" style="width:40px;height:40px;font-size:14px;">{{ driver.full_name[0] }}</div>
+      <div>
+        <div style="font-weight:600;">{{ driver.full_name }}</div>
+        <div class="muted">★ {{ '%.1f'|format(driver.rating_avg) }} · {{ driver.rating_count }} отзывов</div>
+      </div>
+    </div>
+    {% if car %}<p class="muted" style="margin-bottom:14px;">Автомобиль: {{ car }}</p>{% endif %}
+
+    {% if user and user.role == 'passenger' and trip.status == 'published' and trip.seats_free > 0 %}
+      <button class="btn btn-primary btn-block" data-book="{{ trip.id }}" data-test="book">Забронировать</button>
+    {% elif user and user.role == 'passenger' %}
+      <div class="notice n-error">Бронирование недоступно: нет свободных мест или поездка закрыта.</div>
+    {% else %}
+      <div class="notice">Войдите как пассажир, чтобы забронировать место.</div>
+    {% endif %}
+    <a class="btn btn-ghost btn-block" href="/" style="margin-top:10px;">К поиску</a>
+  </div>
+</div>
+
+<div class="card pad">
+  <div class="sec">Отзывы о поездках этого водителя</div>
+  {% if reviews %}
+    {% for r in reviews %}
+      <div class="row-between" style="padding:8px 0; border-bottom:1px solid #EFF3F2;">
+        <div><span class="badge b-ok">★ {{ r.rating }}</span> {{ r.text }}</div>
+        <div class="muted">{{ r.created_at|dt }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="muted">Пока нет отзывов.</p>
+  {% endif %}
+</div>
+{% endblock %}
