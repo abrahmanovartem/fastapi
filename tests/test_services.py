@@ -232,10 +232,13 @@ def test_full_booking_payment_review_flow(client, services):
                              json={"status": "completed"}, headers=driver)
     assert completed.status_code == 200 and completed.json()["status"] == "completed"
 
+    assert client.get(f"{REVIEWS}/api/reviews/booking/{booking_id}").status_code == 404
     review = client.post(f"{REVIEWS}/api/reviews/", headers=passenger, json={
         "booking_id": booking_id, "rating": 5, "text": "Доехали вовремя",
     })
     assert review.status_code == 201, review.text
+    saved = client.get(f"{REVIEWS}/api/reviews/booking/{booking_id}")
+    assert saved.status_code == 200 and saved.json()["rating"] == 5
     again = client.post(f"{REVIEWS}/api/reviews/", headers=passenger, json={
         "booking_id": booking_id, "rating": 4, "text": "Повтор",
     })
@@ -347,6 +350,7 @@ def test_ui_pages_and_proxy(client, services):
     assert proxy_trips.status_code == 200 and len(proxy_trips.json()) >= 1
 
     assert client.get(f"{UI}/bookings").status_code == 200
+
 
 
 

@@ -144,6 +144,21 @@ document.querySelectorAll("[data-complete-booking]").forEach((btn) => {
   });
 });
 
+// отзыв после завершённой поездки
+document.querySelectorAll("[data-review-form]").forEach((form) => {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    run(async () => {
+      await api("POST", "/api/reviews/", {
+        booking_id: Number(form.dataset.booking),
+        rating: Number(form.rating.value),
+        text: form.text.value,
+      });
+      location.reload();
+    });
+  });
+});
+
 // отмена поездки водителем
 document.querySelectorAll("[data-cancel-trip]").forEach((btn) => {
   btn.addEventListener("click", () => {

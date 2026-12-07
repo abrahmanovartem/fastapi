@@ -208,10 +208,14 @@ async def bookings_page(request: Request):
         trip = await call(f"{TRIPS_URL}/api/trips/{booking['trip_id']}", request)
         if not trip:
             trip = {"from_city": "—", "to_city": "—", "from_addr": "", "departure_at": ""}
+        review = None
+        if booking["status"] == "completed":
+            review = await call(f"{REVIEWS_URL}/api/reviews/booking/{booking['id']}", request)
         items.append({
             "booking": ns(booking),
             "trip": ns(trip),
             "driver": ns({"full_name": trip["driver_name"]}),
+            "review": ns(review) if review else None,
         })
     return render(request, "bookings.html", user, "bookings", bookings=items)
 

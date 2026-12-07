@@ -97,6 +97,15 @@ async def create_review(data: ReviewIn, session: Session = Depends(get_session),
     return result
 
 
+@router.get("/api/reviews/booking/{booking_id}")
+def booking_review(booking_id: int, session: Session = Depends(get_session)):
+    """Отзыв по конкретной брони: 404, если его ещё нет."""
+    review = session.exec(select(Review).where(Review.booking_id == booking_id)).first()
+    if not review:
+        raise HTTPException(404, "Отзыв по этой брони не оставлен")
+    return as_public(review)
+
+
 @router.get("/api/reviews/trip/{trip_id}", response_model=List[dict])
 def trip_reviews(trip_id: int, session: Session = Depends(get_session)):
     rows = session.exec(select(Review).where(Review.trip_id == trip_id)).all()
