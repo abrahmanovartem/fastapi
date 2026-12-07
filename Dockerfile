@@ -5,14 +5,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements.txt ./
+COPY micro/requirements.txt ./
 RUN pip install --no-cache-dir \
         --index-url https://mirrors.aliyun.com/pypi/simple/ \
         --trusted-host mirrors.aliyun.com \
         -r requirements.txt
 
-COPY . .
+COPY micro/ ./
 
-EXPOSE 8000
+ENV SERVICE_APP=ui \
+    SERVICE_PORT=8100
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+EXPOSE 8100
+
+CMD ["sh", "-c", "uvicorn ${SERVICE_APP}:app --host 0.0.0.0 --port ${SERVICE_PORT}"]
+

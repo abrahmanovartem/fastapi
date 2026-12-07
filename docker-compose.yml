@@ -1,15 +1,133 @@
+x-service: &service
+  image: poput-micro:1.0
+  restart: unless-stopped
+  networks:
+    - poput
+
 services:
-  poput:
-    build: .
-    image: poput:1.0
-    container_name: poput
-    ports:
-      - "8000:8000"
+  accounts:
+    <<: *service
+    build:
+      context: .
+      dockerfile: Dockerfile.micro
+    container_name: poput-accounts
     environment:
-      POPUT_DB: /data/poput.db
+      SERVICE_APP: accounts
+      SERVICE_PORT: "8101"
+      SERVICE_DB: /data/accounts.db
+    ports:
+      - "8101:8101"
     volumes:
-      - poput_data:/data
-    restart: unless-stopped
+      - accounts_data:/data
+
+  trips:
+    <<: *service
+    container_name: poput-trips
+    environment:
+      SERVICE_APP: trips
+      SERVICE_PORT: "8102"
+      SERVICE_DB: /data/trips.db
+      ACCOUNTS_URL: http://accounts:8101
+    ports:
+      - "8102:8102"
+    volumes:
+      - trips_data:/data
+    depends_on:
+      - accounts
+
+  bookings:
+    <<: *service
+    container_name: poput-bookings
+    environment:
+      SERVICE_APP: bookings
+      SERVICE_PORT: "8103"
+      SERVICE_DB: /data/bookings.db
+      TRIPS_URL: http://trips:8102
+      ACCOUNTS_URL: http://accounts:8101
+    ports:
+      - "8103:8103"
+    volumes:
+      - bookings_data:/data
+    depends_on:
+      - trips
+
+  payments:
+    <<: *service
+    container_name: poput-payments
+    environment:
+      SERVICE_APP: payments
+      SERVICE_PORT: "8104"
+      SERVICE_DB: /data/payments.db
+      BOOKINGS_URL: http://bookings:8103
+      ACCOUNTS_URL: http://accounts:8101
+    ports:
+      - "8104:8104"
+    volumes:
+      - payments_data:/data
+    depends_on:
+      - bookings
+
+  reviews:
+    <<: *service
+    container_name: poput-reviews
+    environment:
+      SERVICE_APP: reviews
+      SERVICE_PORT: "8105"
+      SERVICE_DB: /data/reviews.db
+      BOOKINGS_URL: http://bookings:8103
+      TRIPS_URL: http://trips:8102
+      ACCOUNTS_URL: http://accounts:8101
+    ports:
+      - "8105:8105"
+    volumes:
+      - reviews_data:/data
+    depends_on:
+      - bookings
+
+  admin:
+    <<: *service
+    container_name: poput-admin
+    environment:
+      SERVICE_APP: admin
+      SERVICE_PORT: "8106"
+      SERVICE_DB: /data/admin.db
+      ACCOUNTS_URL: http://accounts:8101
+    ports:
+      - "8106:8106"
+    volumes:
+      - admin_data:/data
+    depends_on:
+      - accounts
+
+  ui:
+    <<: *service
+    container_name: poput-ui
+    environment:
+      SERVICE_APP: ui
+      SERVICE_PORT: "8100"
+      ACCOUNTS_URL: http://accounts:8101
+      TRIPS_URL: http://trips:8102
+      BOOKINGS_URL: http://bookings:8103
+      PAYMENTS_URL: http://payments:8104
+      REVIEWS_URL: http://reviews:8105
+      ADMIN_URL: http://admin:8106
+    ports:
+      - "8100:8100"
+    depends_on:
+      - accounts
+      - trips
+      - bookings
+      - payments
+      - reviews
+      - admin
+
+networks:
+  poput:
 
 volumes:
-  poput_data:
+  accounts_data:
+  trips_data:
+  bookings_data:
+  payments_data:
+  reviews_data:
+  admin_data:
