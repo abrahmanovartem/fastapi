@@ -1,0 +1,135 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="p1" name="К1. Учётные записи">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1_bd" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="245" width="920" height="440" as="geometry"/></mxCell>
+        <mxCell id="p1_title" value="К1. Учётные записи" style="text;html=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="295" y="625" width="920" height="40" as="geometry"/></mxCell>
+        <mxCell id="p1_uc_reg" value="Регистрация и вход в
+систему" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="551" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p1_uc_profile" value="Управление профилем и
+документами водителя" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="281" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p1_uc_check" value="Проверка учётных данных" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="555" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p1_uc_role" value="Проверка роли «Водитель»" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="285" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p1_ac_user" value="Пользователь" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="135" y="590" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p1_ac_passenger" value="Пассажир" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="230" y="430" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p1_ac_driver" value="Водитель" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="55" y="430" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p1_ln_0" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p1_ac_passenger" target="p1_uc_reg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_ln_1" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p1_ac_driver" target="p1_uc_reg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_ln_2" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p1_ac_passenger" target="p1_uc_profile"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_ln_3" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p1_ac_driver" target="p1_uc_profile"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_gen_0" value="" style="endArrow=block;endFill=0;html=1;rounded=0;" edge="1" parent="1" source="p1_ac_passenger" target="p1_ac_user"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_gen_1" value="" style="endArrow=block;endFill=0;html=1;rounded=0;" edge="1" parent="1" source="p1_ac_driver" target="p1_ac_user"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_rel_2" value="«include»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1_uc_reg" target="p1_uc_check"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p1_rel_3" value="«include»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1_uc_profile" target="p1_uc_role"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="К2. Поездки">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2_bd" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="150" width="920" height="545" as="geometry"/></mxCell>
+        <mxCell id="p2_title" value="К2. Поездки" style="text;html=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="295" y="635" width="920" height="40" as="geometry"/></mxCell>
+        <mxCell id="p2_uc_publish" value="Публикация поездки" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="561" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p2_uc_cancel" value="Отмена поездки" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="371" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p2_uc_search" value="Поиск и просмотр поездки" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="186" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p2_uc_route" value="Расчёт маршрута" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="565" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p2_ac_driver" value="Водитель" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="100" y="565" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p2_ac_passenger" value="Пассажир" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="100" y="190" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p2_ac_maps" value="Картографический сервис" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="1280" y="565" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p2_ln_0" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p2_ac_driver" target="p2_uc_publish"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_ln_1" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p2_ac_driver" target="p2_uc_cancel"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_ln_2" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p2_ac_passenger" target="p2_uc_search"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_ln_3" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p2_ac_passenger" target="p2_uc_cancel"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_ln_4" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p2_ac_maps" target="p2_uc_route"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p2_rel_0" value="«include»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2_uc_publish" target="p2_uc_route"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p3" name="К3. Бронирование">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3_bd" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="125" width="920" height="560" as="geometry"/></mxCell>
+        <mxCell id="p3_title" value="К3. Бронирование" style="text;html=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="295" y="625" width="920" height="40" as="geometry"/></mxCell>
+        <mxCell id="p3_uc_book" value="Бронирование поездки" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="551" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p3_uc_manage" value="Управление бронью" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="291" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p3_uc_seats" value="Проверка свободных мест" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="555" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p3_uc_cancel" value="Отмена брони" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="165" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p3_ac_passenger" value="Пассажир" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="100" y="555" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p3_ac_driver" value="Водитель" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="1280" y="355" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p3_ln_0" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p3_ac_passenger" target="p3_uc_book"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3_ln_1" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p3_ac_passenger" target="p3_uc_manage"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3_ln_2" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p3_ac_driver" target="p3_uc_manage"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3_rel_0" value="«include»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p3_uc_book" target="p3_uc_seats"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p3_rel_1" value="«extend»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p3_uc_cancel" target="p3_uc_manage"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p4" name="К4. Оплата">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4_bd" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="175" width="920" height="510" as="geometry"/></mxCell>
+        <mxCell id="p4_title" value="К4. Оплата" style="text;html=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="295" y="625" width="920" height="40" as="geometry"/></mxCell>
+        <mxCell id="p4_uc_pay" value="Оплата брони" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="551" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p4_uc_create" value="Создание платежа" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="555" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p4_uc_callback" value="Приём результата от
+шлюза" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="211" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p4_ac_passenger" value="Пассажир" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="100" y="555" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p4_ac_gateway" value="Платёжная система" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="1280" y="215" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p4_ln_0" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p4_ac_passenger" target="p4_uc_pay"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p4_ln_1" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p4_ac_gateway" target="p4_uc_callback"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p4_rel_0" value="«include»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p4_uc_pay" target="p4_uc_create"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p5" name="К5. Отзывы и рейтинг">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p5_bd" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="175" width="920" height="510" as="geometry"/></mxCell>
+        <mxCell id="p5_title" value="К5. Отзывы и рейтинг" style="text;html=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="295" y="625" width="920" height="40" as="geometry"/></mxCell>
+        <mxCell id="p5_uc_review" value="Оставление отзыва" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="551" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p5_uc_calc" value="Пересчёт рейтинга
+участника" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="555" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p5_uc_rating" value="Просмотр рейтинга и
+отзывов" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="211" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p5_ac_passenger" value="Пассажир" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="100" y="555" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p5_ac_driver" value="Водитель" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="1280" y="555" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p5_ln_0" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p5_ac_passenger" target="p5_uc_review"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p5_ln_1" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p5_ac_driver" target="p5_uc_review"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p5_ln_2" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p5_ac_passenger" target="p5_uc_rating"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p5_ln_3" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p5_ac_driver" target="p5_uc_rating"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p5_rel_0" value="«include»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p5_uc_review" target="p5_uc_calc"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p6" name="К6. Администрирование">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p6_bd" value="" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="155" width="920" height="490" as="geometry"/></mxCell>
+        <mxCell id="p6_title" value="К6. Администрирование" style="text;html=1;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="295" y="585" width="920" height="40" as="geometry"/></mxCell>
+        <mxCell id="p6_uc_users" value="Управление
+пользователями" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="511" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p6_uc_verify" value="Верификация документов" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="191" width="380" height="98" as="geometry"/></mxCell>
+        <mxCell id="p6_uc_block" value="Блокировка пользователя" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="515" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p6_uc_status" value="Отметка статуса
+документа" style="ellipse;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="875" y="195" width="320" height="90" as="geometry"/></mxCell>
+        <mxCell id="p6_ac_admin" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1"><mxGeometry x="100" y="365" width="40" height="90" as="geometry"/></mxCell>
+        <mxCell id="p6_ln_0" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p6_ac_admin" target="p6_uc_users"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p6_ln_1" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="p6_ac_admin" target="p6_uc_verify"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p6_rel_0" value="«extend»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p6_uc_block" target="p6_uc_users"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="p6_rel_1" value="«include»" style="endArrow=open;dashed=1;html=1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p6_uc_verify" target="p6_uc_status"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
