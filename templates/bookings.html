@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Мои брони — Попутъ{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Мои бронирования</h2>
+    {% if bookings %}
+      <table class="table">
+        <thead>
+          <tr><th>№</th><th>Маршрут</th><th>Выезд</th><th>Мест</th><th>Сумма</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for item in bookings %}
+          <tr>
+            <td>{{ item.booking.id }}</td>
+            <td>
+              <div class="route">{{ item.trip.from_city }} → {{ item.trip.to_city }}</div>
+              <div class="muted">{{ item.trip.from_addr }} · водитель {{ item.driver.full_name }}</div>
+            </td>
+            <td>{{ item.trip.departure_at|dt }}</td>
+            <td>{{ item.booking.seats }}</td>
+            <td class="price">{{ item.booking.total }} ₽</td>
+            <td><span class="badge {{ booking_badge(item.booking.status) }}">{{ status_title(item.booking.status) }}</span></td>
+            <td style="white-space:nowrap;">
+              {% if item.booking.status == 'confirmed' %}
+                <button class="btn btn-primary btn-sm" data-pay="{{ item.booking.id }}" data-test="pay">Оплатить</button>
+              {% endif %}
+              {% if item.booking.status in ('pending', 'confirmed') %}
+                <button class="btn btn-ghost btn-sm" data-cancel="{{ item.booking.id }}" data-test="cancel_booking">Отменить</button>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">У вас пока нет броней. <a href="/">Найти поездку</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
