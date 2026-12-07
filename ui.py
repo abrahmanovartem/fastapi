@@ -114,6 +114,10 @@ app = FastAPI(title="Попутъ. Интерфейс", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "static")), name="static")
 
 
+@app.get("/api/health")
+def health() -> dict:
+    return {"service": "Попутъ", "gateway": "ui", "services": sorted(ROUTING)}
+
 @app.api_route("/api/{path:path}", methods=["GET", "POST", "PATCH", "DELETE"])
 async def proxy(path: str, request: Request):
     """Прокси запросов страниц к сервисам, чтобы браузер работал с одним адресом."""
@@ -236,6 +240,7 @@ async def admin_page(request: Request):
     trips = await call(f"{TRIPS_URL}/api/trips/", request) or []
     doc_items = [{"doc": d, "user": {"full_name": ""}} for d in docs]
     return render(request, "admin.html", user, "admin", users=ns(users), docs=ns(doc_items), trips=ns(trips))
+
 
 
 

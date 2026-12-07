@@ -1,38 +1,65 @@
-# Практическая работа №12. Микросервисы в Docker
+# Сетевые технологии — проект «Попутъ»
 
-Платформа «Попутъ» разделена на сервисы по функциональным контекстам. Каждый сервис —
-отдельное приложение FastAPI со своей базой SQLite, все собираются из одного образа.
+Платформа для поиска и организации совместных автомобильных поездок.
+Проект реализован **как набор микросервисов**: каждый функциональный контекст — отдельное
+приложение FastAPI со своей базой SQLite, плюс сервис интерфейса.
 
 ## Сервисы
 
-| Сервис | Порт | База | Ответственность |
-|---|---|---|---|
-| accounts | 8101 | accounts.db | Пользователи, сессии, документы водителей |
-| trips | 8102 | trips.db | Поездки, маршрут, места |
-| bookings | 8103 | bookings.db | Брони и их статусы |
-| payments | 8104 | payments.db | Платежи и события шлюза |
-| reviews | 8105 | reviews.db | Отзывы и рейтинг |
-| admin | 8106 | admin.db | Пользователи, документы, журнал действий |
-| ui | 8100 | — | Страницы Jinja и прокси к сервисам |
+| Сервис | Файл | Порт | База | Ответственность |
+|---|---|---|---|---|
+| accounts | `accounts.py` | 8101 | accounts.db | пользователи, сессии, документы водителей |
+| trips | `trips.py` | 8102 | trips.db | поездки, маршрут, свободные места |
+| bookings | `bookings.py` | 8103 | bookings.db | брони и их статусы |
+| payments | `payments.py` | 8104 | payments.db | платежи и события шлюза |
+| reviews | `reviews.py` | 8105 | reviews.db | отзывы и рейтинг |
+| admin | `admin.py` | 8106 | admin.db | пользователи, верификация, журнал действий |
+| ui | `ui.py` | 8100 | — | страницы Jinja2 и прокси запросов к сервисам |
 
-Сервисы общаются по HTTP: проверка токена — запрос к accounts, работа с поездками, бронями
-и рейтингом — вызовы внутренних операций `/internal/...`.
+Сервисы общаются по HTTP: проверка токена — запрос к `accounts`, работа с поездками, бронями
+и рейтингом — внутренние операции `/internal/...`. `common.py` содержит подключение БД и
+проверку пользователя через сервис учётных записей.
 
-## Запуск
+## Запуск в Docker
 
 ```bash
-docker build -f Dockerfile -t poput-micro:1.0 .
+docker build -t poput-micro:1.0 .
 docker compose -p poput-mono up -d
 docker ps
 ```
 
-Интерфейс: http://127.0.0.1:8100/ — Swagger UI каждого сервиса: `/docs` на его порту.
+Интерфейс: http://127.0.0.1:8100/ — Swagger каждого сервиса: `/docs` на его порту.
 
-Учётные записи: `passenger@poput.ru / pass123`, `driver@poput.ru / driver123`,
-`admin@poput.ru / admin123`.
+## Локальный запуск без Docker
 
-## Переменные окружения
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 
-`SERVICE_APP` — модуль приложения, `SERVICE_PORT` — порт, `SERVICE_DB` — файл базы,
-`ACCOUNTS_URL`, `TRIPS_URL`, `BOOKINGS_URL`, `PAYMENTS_URL`, `REVIEWS_URL`, `ADMIN_URL` —
-адреса соседних сервисов внутри сети compose.
+uvicorn accounts:app --port 8101
+uvicorn trips:app --port 8102
+uvicorn bookings:app --port 8103
+uvicorn payments:app --port 8104
+uvicorn reviews:app --port 8105
+uvicorn admin:app --port 8106
+uvicorn ui:app --port 8100
+```
+
+Переменные окружения: `SERVICE_DB` (путь к файлу базы), `ACCOUNTS_URL`, `TRIPS_URL`,
+`BOOKINGS_URL`, `PAYMENTS_URL`, `REVIEWS_URL`, `ADMIN_URL`.
+
+## Тесты
+
+Тесты поднимают все семь сервисов на портах 8300–8306 с временными базами и проверяют
+HTTP-взаимодействие, права доступа и сквозной сценарий бронирования и оплаты.
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests -v --html=reports/report.html --self-contained-html
+```
+
+## Учётные записи
+
+`passenger@poput.ru / pass123`, `driver@poput.ru / driver123`,
+`driver2@poput.ru / driver123`, `admin@poput.ru / admin123`.

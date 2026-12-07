@@ -1,5 +1,7 @@
-.venv/
-__pycache__/
-*.pyc
-*.db
+**/__pycache__/
+**/*.db
 data/
+.test-data/
+.pytest_cache/
+.venv/
+reports/report.html

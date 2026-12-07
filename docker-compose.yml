@@ -9,7 +9,6 @@ services:
     <<: *service
     build:
       context: .
-      dockerfile: Dockerfile.micro
     container_name: poput-accounts
     environment:
       SERVICE_APP: accounts
@@ -43,7 +42,6 @@ services:
       SERVICE_PORT: "8103"
       SERVICE_DB: /data/bookings.db
       TRIPS_URL: http://trips:8102
-      ACCOUNTS_URL: http://accounts:8101
     ports:
       - "8103:8103"
     volumes:
@@ -59,7 +57,6 @@ services:
       SERVICE_PORT: "8104"
       SERVICE_DB: /data/payments.db
       BOOKINGS_URL: http://bookings:8103
-      ACCOUNTS_URL: http://accounts:8101
     ports:
       - "8104:8104"
     volumes:
