@@ -11,6 +11,7 @@ from sqlmodel import Session, SQLModel, select
 from common import current_user, engine, get_json, get_session, init_db, now, patch_json, post_json
 
 TRIPS_URL = os.getenv("TRIPS_URL", "http://127.0.0.1:8102")
+ACCOUNTS_URL = os.getenv("ACCOUNTS_URL", "http://127.0.0.1:8101")
 
 
 class Booking(SQLModel, table=True):
@@ -90,6 +91,33 @@ async def release_seats(booking: Booking) -> None:
         await post_json(
             f"{TRIPS_URL}/internal/trips/{booking.trip_id}/seats", json={"delta": -booking.seats}
         )
+
+
+@router.get("/api/bookings/trip/{trip_id}", response_model=List[dict])
+async def trip_bookings(
+    trip_id: int,
+    session: Session = Depends(get_session),
+    user: dict = Depends(current_user),
+):
+    """Брони на поездку: водитель видит заявки на свои поездки."""
+    trip = await get_json(f"{TRIPS_URL}/internal/trips/{trip_id}")
+    if not trip:
+        raise HTTPException(404, "Поездка не найдена")
+    if trip["driver_id"] != user["id"] and user["role"] != "admin":
+        raise HTTPException(403, "Заявки видит водитель поездки")
+    rows = session.exec(
+        select(Booking).where(Booking.trip_id == trip_id).order_by(Booking.id)
+    ).all()
+    result = []
+    for booking in rows:
+        item = as_public(booking)
+        try:
+            passenger = await get_json(f"{ACCOUNTS_URL}/internal/users/{booking.passenger_id}")
+            item["passenger_name"] = passenger.get("full_name", "")
+        except Exception:
+            item["passenger_name"] = ""
+        result.append(item)
+    return result
 
 
 @router.patch("/api/bookings/{booking_id}/cancel")

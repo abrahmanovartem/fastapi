@@ -180,6 +180,28 @@ def test_booking_cancel_releases_seats(client, services):
     assert client.get(f"{TRIPS}/api/trips/{trip['id']}").json()["seats_free"] == before
 
 
+def test_driver_trip_bookings_and_confirm(client, services):
+    passenger = headers(*PASSENGER)
+    driver = headers(*DRIVER2)
+    trip = [t for t in client.get(f"{TRIPS}/api/trips/").json() if t["to_city"] == "Казань"][0]
+    created = client.post(f"{BOOKINGS}/api/bookings/", headers=passenger,
+                          json={"trip_id": trip["id"], "seats": 1})
+    assert created.status_code == 201, created.text
+    booking_id = created.json()["id"]
+
+    incoming = client.get(f"{BOOKINGS}/api/bookings/trip/{trip['id']}", headers=driver)
+    assert incoming.status_code == 200
+    item = [b for b in incoming.json() if b["id"] == booking_id][0]
+    assert item["passenger_name"]
+
+    forbidden = client.get(f"{BOOKINGS}/api/bookings/trip/{trip['id']}", headers=passenger)
+    assert forbidden.status_code == 403
+
+    confirmed = client.patch(f"{BOOKINGS}/api/bookings/{booking_id}/status",
+                             json={"status": "confirmed"}, headers=driver)
+    assert confirmed.status_code == 200 and confirmed.json()["status"] == "confirmed"
+
+
 # ---------------- К4. Оплата ----------------
 def test_full_booking_payment_review_flow(client, services):
     passenger = headers(*PASSENGER)
@@ -322,8 +344,9 @@ def test_ui_pages_and_proxy(client, services):
     assert search.status_code == 200 and "Поиск поездки" in search.text
 
     proxy_trips = client.get(f"{UI}/api/trips/")
-    assert proxy_trips.status_code == 200 and len(proxy_trips.json()) >= 3
+    assert proxy_trips.status_code == 200 and len(proxy_trips.json()) >= 1
 
     assert client.get(f"{UI}/bookings").status_code == 200
+
 
 

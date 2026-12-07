@@ -59,6 +59,42 @@
 
 <div class="card">
   <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Заявки на мои поездки</h2>
+    {% if incoming %}
+      <table class="table">
+        <thead>
+          <tr><th>Пассажир</th><th>Маршрут</th><th>Выезд</th><th>Мест</th><th>Сумма</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for item in incoming %}
+          <tr>
+            <td>{{ item.passenger_name or 'Пассажир #' ~ item.booking.passenger_id }}</td>
+            <td>{{ item.trip.from_city }} → {{ item.trip.to_city }}</td>
+            <td>{{ item.trip.departure_at|dt }}</td>
+            <td>{{ item.booking.seats }}</td>
+            <td class="price">{{ item.booking.total }} ₽</td>
+            <td><span class="badge {{ booking_badge(item.booking.status) }}">{{ status_title(item.booking.status) }}</span></td>
+            <td style="white-space:nowrap;">
+              {% if item.booking.status == 'pending' %}
+                <button class="btn btn-primary btn-sm" data-confirm-booking="{{ item.booking.id }}" data-test="confirm_booking">Подтвердить</button>
+              {% elif item.booking.status == 'paid' %}
+                <button class="btn btn-secondary btn-sm" data-complete-booking="{{ item.booking.id }}" data-test="complete_booking">Завершить</button>
+              {% elif item.booking.status == 'confirmed' %}
+                <span class="muted">ожидает оплаты</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">Заявок пока нет: пассажиры ещё не бронировали ваши поездки.</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="pad">
     <h2 class="title" style="margin-bottom:12px;">Мои поездки</h2>
     {% if trips %}
       <table class="table">

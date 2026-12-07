@@ -124,6 +124,26 @@ if (tripForm) {
   }
 }
 
+// водитель: подтвердить бронь пассажира
+document.querySelectorAll("[data-confirm-booking]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    run(async () => {
+      await api("PATCH", `/api/bookings/${btn.dataset.confirmBooking}/status`, { status: "confirmed" });
+      location.reload();
+    });
+  });
+});
+
+// водитель: завершить оплаченную бронь
+document.querySelectorAll("[data-complete-booking]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    run(async () => {
+      await api("PATCH", `/api/bookings/${btn.dataset.completeBooking}/status`, { status: "completed" });
+      location.reload();
+    });
+  });
+});
+
 // отмена поездки водителем
 document.querySelectorAll("[data-cancel-trip]").forEach((btn) => {
   btn.addEventListener("click", () => {

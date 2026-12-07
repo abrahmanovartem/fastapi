@@ -225,7 +225,19 @@ async def driver_page(request: Request):
         return RedirectResponse("/", status_code=303)
     trips = await call(f"{TRIPS_URL}/api/trips/my", request) or []
     docs = await call(f"{ACCOUNTS_URL}/api/users/{user['id']}/documents", request) or []
-    return render(request, "driver.html", user, "driver", trips=ns(trips), docs=ns(docs))
+    incoming = []
+    for trip in trips:
+        rows = await call(f"{BOOKINGS_URL}/api/bookings/trip/{trip['id']}", request) or []
+        for booking in rows:
+            incoming.append({
+                "booking": ns(booking),
+                "trip": ns(trip),
+                "passenger_name": booking.get("passenger_name", ""),
+            })
+    return render(
+        request, "driver.html", user, "driver",
+        trips=ns(trips), docs=ns(docs), incoming=incoming,
+    )
 
 
 @app.get("/admin")
