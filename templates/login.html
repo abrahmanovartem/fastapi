@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Вход — Попутъ{% endblock %}
+{% block content %}
+<div class="g12">
+  <div class="card pad span6" style="grid-column: 4 / span 6;">
+    <h2 class="title" style="margin-bottom:14px;">Вход в систему</h2>
+    <form id="login-form">
+      <div style="margin-bottom:12px;">
+        <span class="label">Email</span>
+        <input class="input" type="email" name="email" data-test="email" value="passenger@poput.ru" required>
+      </div>
+      <div style="margin-bottom:16px;">
+        <span class="label">Пароль</span>
+        <input class="input" type="password" name="password" data-test="password" value="pass123" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" data-test="login">Войти</button>
+    </form>
+    <p class="muted" style="margin-top:14px;">
+      Нет учётной записи? <a href="/register">Зарегистрироваться</a>
+    </p>
+    <p class="muted" style="margin-top:8px;">
+      Демонстрационные учётные записи: passenger@poput.ru / pass123 (пассажир),
+      driver@poput.ru / driver123 (водитель), admin@poput.ru / admin123 (администратор).
+    </p>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Администрирование — Попутъ{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Заявки на верификацию документов</h2>
+    {% if docs %}
+      <table class="table">
+        <thead>
+          <tr><th>№</th><th>Водитель</th><th>Паспорт</th><th>Права</th><th>Автомобиль</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for item in docs %}
+          <tr>
+            <td>{{ item.doc.id }}</td>
+            <td>{{ item.user.full_name if item.user else item.doc.user_id }}</td>
+            <td>{{ item.doc.passport }}</td>
+            <td>{{ item.doc.license_no }}</td>
+            <td>{{ item.doc.car_model }} · {{ item.doc.car_plate }}</td>
+            <td><span class="badge {{ booking_badge(item.doc.status) }}">{{ status_title(item.doc.status) }}</span></td>
+            <td style="white-space:nowrap;">
+              {% if item.doc.status == 'pending' %}
+                <button class="btn btn-primary btn-sm" data-verify="{{ item.doc.id }}" data-status="approved" data-test="approve">Подтвердить</button>
+                <button class="btn btn-danger btn-sm" data-verify="{{ item.doc.id }}" data-status="rejected" data-test="reject">Отклонить</button>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">Заявок на верификацию нет.</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Пользователи</h2>
+    <table class="table">
+      <thead>
+        <tr><th>№</th><th>ФИО</th><th>Email</th><th>Роль</th><th>Рейтинг</th><th>Статус</th><th></th></tr>
+      </thead>
+      <tbody>
+      {% for u in users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ role_title(u.role) }}</td>
+          <td>★ {{ '%.1f'|format(u.rating_avg) }}</td>
+          <td><span class="badge {{ booking_badge(u.status) }}">{{ status_title(u.status) }}</span></td>
+          <td>
+            {% if u.role != 'admin' %}
+              {% if u.status == 'active' %}
+                <button class="btn btn-ghost btn-sm" data-block="{{ u.id }}" data-next="blocked" data-test="block">Заблокировать</button>
+              {% else %}
+                <button class="btn btn-secondary btn-sm" data-block="{{ u.id }}" data-next="active" data-test="unblock">Разблокировать</button>
+              {% endif %}
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Рейсы на контроле</h2>
+    <table class="table">
+      <thead>
+        <tr><th>№</th><th>Маршрут</th><th>Выезд</th><th>Места</th><th>Цена</th><th>Статус</th></tr>
+      </thead>
+      <tbody>
+      {% for t in trips %}
+        <tr>
+          <td>{{ t.id }}</td>
+          <td>{{ t.from_city }} → {{ t.to_city }}</td>
+          <td>{{ t.departure_at|dt }}</td>
+          <td>{{ t.seats_free }} / {{ t.seats_total }}</td>
+          <td>{{ t.price }} ₽</td>
+          <td><span class="badge {{ booking_badge(t.status) }}">{{ status_title(t.status) }}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Мои брони — Попутъ{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="pad">
+    <h2 class="title" style="margin-bottom:12px;">Мои бронирования</h2>
+    {% if bookings %}
+      <table class="table">
+        <thead>
+          <tr><th>№</th><th>Маршрут</th><th>Выезд</th><th>Мест</th><th>Сумма</th><th>Статус</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for item in bookings %}
+          <tr>
+            <td>{{ item.booking.id }}</td>
+            <td>
+              <div class="route">{{ item.trip.from_city }} → {{ item.trip.to_city }}</div>
+              <div class="muted">{{ item.trip.from_addr }} · водитель {{ item.driver.full_name }}</div>
+            </td>
+            <td>{{ item.trip.departure_at|dt }}</td>
+            <td>{{ item.booking.seats }}</td>
+            <td class="price">{{ item.booking.total }} ₽</td>
+            <td><span class="badge {{ booking_badge(item.booking.status) }}">{{ status_title(item.booking.status) }}</span></td>
+            <td style="white-space:normal; min-width:180px;">
+              {% if item.booking.status == 'confirmed' %}
+                <button class="btn btn-primary btn-sm" data-pay="{{ item.booking.id }}" data-test="pay">Оплатить</button>
+              {% endif %}
+              {% if item.booking.status in ('pending', 'confirmed') %}
+                <button class="btn btn-ghost btn-sm" data-cancel="{{ item.booking.id }}" data-test="cancel_booking">Отменить</button>
+              {% endif %}
+              {% if item.booking.status == 'completed' %}
+                {% if item.review %}
+                  <span class="badge b-ok">Отзыв оставлен</span>
+                {% else %}
+                  <details class="review-box">
+                    <summary class="btn btn-secondary btn-sm" data-test="open_review">Оставить отзыв</summary>
+                    <form class="review-form" data-review-form data-booking="{{ item.booking.id }}">
+                      <select name="rating" class="input" style="height:32px; margin-bottom:6px;" data-test="review_rating">
+                        <option value="5">5 — отлично</option>
+                        <option value="4">4 — хорошо</option>
+                        <option value="3">3 — нормально</option>
+                        <option value="2">2 — плохо</option>
+                        <option value="1">1 — ужасно</option>
+                      </select>
+                      <input class="input" name="text" placeholder="Комментарий" style="height:32px; margin-bottom:6px;" data-test="review_text">
+                      <button class="btn btn-primary btn-sm" type="submit" data-test="send_review">Отправить</button>
+                    </form>
+                  </details>
+                {% endif %}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">У вас пока нет броней. <a href="/">Найти поездку</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

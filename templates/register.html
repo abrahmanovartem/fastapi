@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Попутъ{% endblock %}
+{% block content %}
+<div class="g12">
+  <div class="card pad span6" style="grid-column: 4 / span 6;">
+    <h2 class="title" style="margin-bottom:14px;">Регистрация</h2>
+    <form id="register-form">
+      <div style="margin-bottom:12px;">
+        <span class="label">ФИО</span>
+        <input class="input" name="full_name" data-test="full_name" placeholder="Иванов Иван" required>
+      </div>
+      <div style="margin-bottom:12px;">
+        <span class="label">Email</span>
+        <input class="input" type="email" name="email" data-test="reg_email" required>
+      </div>
+      <div style="margin-bottom:12px;">
+        <span class="label">Пароль (не короче 6 символов)</span>
+        <input class="input" type="password" name="password" minlength="6" data-test="reg_password" required>
+      </div>
+      <div style="margin-bottom:12px;">
+        <span class="label">Телефон</span>
+        <input class="input" name="phone" data-test="phone" placeholder="+7 900 000-00-00">
+      </div>
+      <div style="margin-bottom:16px;">
+        <span class="label">Роль</span>
+        <select class="input" name="role" data-test="role">
+          <option value="passenger">Пассажир</option>
+          <option value="driver">Водитель</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" data-test="register">Зарегистрироваться</button>
+    </form>
+    <p class="muted" style="margin-top:14px;">
+      Уже есть учётная запись? <a href="/login">Войти</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

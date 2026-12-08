@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Попутъ{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="logo">
+      <div class="mark">П</div>
+      <div class="brand">Попутъ<small>СОВМЕСТНЫЕ ПОЕЗДКИ</small></div>
+    </div>
+    <div class="profile">
+      {% if user %}
+        <div>{{ user.full_name }}<span class="role">{{ role_title(user.role) }}</span></div>
+        <div class="avatar">{{ user.full_name[0] }}</div>
+        <a href="#" id="logout">Выйти</a>
+      {% else %}
+        <a href="/login">Войти</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a href="/" class="{{ 'on' if active == 'search' else '' }}">Поиск поездки</a>
+    {% if user and user.role == 'passenger' %}
+      <a href="/bookings" class="{{ 'on' if active == 'bookings' else '' }}">Мои брони</a>
+    {% endif %}
+    {% if user and user.role == 'driver' %}
+      <a href="/driver" class="{{ 'on' if active == 'driver' else '' }}">Кабинет водителя</a>
+    {% endif %}
+    {% if user %}
+      <a href="/profile" class="{{ 'on' if active == 'profile' else '' }}">Профиль</a>
+    {% endif %}
+    {% if user and user.role == 'admin' %}
+      <a href="/admin" class="{{ 'on' if active == 'admin' else '' }}">Администрирование</a>
+    {% endif %}
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer class="foot">
+    <span>Попутъ — учебный проект</span>
+    <span>Сетевые технологии, 2026</span>
+  </footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
+

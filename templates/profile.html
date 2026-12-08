@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Профиль — Попутъ{% endblock %}
+{% block content %}
+<div class="g12">
+  <div class="card pad span6">
+    <h2 class="title" style="margin-bottom:12px;">Мой профиль</h2>
+    <p class="muted" style="margin-bottom:12px;">
+      Email: {{ profile.email }}<br>
+      Роль: {{ role_title(profile.role) }}
+      {% if profile.rating_count %}· рейтинг ★ {{ '%.1f'|format(profile.rating_avg) }}
+      ({{ profile.rating_count }} отзывов){% endif %}
+    </p>
+    <form id="profile-form" data-user-id="{{ profile.id }}">
+      <div style="margin-bottom:12px;">
+        <span class="label">ФИО</span>
+        <input class="input" name="full_name" value="{{ profile.full_name }}" data-test="profile_name" required>
+      </div>
+      <div style="margin-bottom:16px;">
+        <span class="label">Телефон</span>
+        <input class="input" name="phone" value="{{ profile.phone }}" data-test="profile_phone">
+      </div>
+      <button class="btn btn-primary" type="submit" data-test="save_profile">Сохранить</button>
+    </form>
+  </div>
+
+  {% if profile.role == 'driver' %}
+  <div class="card pad span6">
+    <h2 class="title" style="margin-bottom:12px;">Документы водителя</h2>
+    {% if docs %}
+      <table class="table" style="margin-bottom:14px;">
+        <thead><tr><th>Автомобиль</th><th>Номер</th><th>Статус</th></tr></thead>
+        <tbody>
+        {% for d in docs %}
+          <tr>
+            <td>{{ d.car_model }}</td>
+            <td>{{ d.car_plate }}</td>
+            <td><span class="badge {{ booking_badge(d.status) }}">{{ status_title(d.status) }}</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted" style="margin-bottom:14px;">Документы не поданы.</p>
+    {% endif %}
+    <form id="docs-form" data-user-id="{{ profile.id }}">
+      <div class="g12">
+        <div class="span6">
+          <span class="label">Паспорт</span>
+          <input class="input" name="passport" data-test="passport" placeholder="1234 567890" required>
+        </div>
+        <div class="span6">
+          <span class="label">Водительское удостоверение</span>
+          <input class="input" name="license_no" data-test="license" placeholder="02 АА 100000" required>
+        </div>
+        <div class="span6">
+          <span class="label">Модель автомобиля</span>
+          <input class="input" name="car_model" data-test="car_model" placeholder="Hyundai Solaris" required>
+        </div>
+        <div class="span6">
+          <span class="label">Номер автомобиля</span>
+          <input class="input" name="car_plate" data-test="car_plate" placeholder="А123ВС02" required>
+        </div>
+      </div>
+      <button class="btn btn-secondary" type="submit" style="margin-top:12px;" data-test="submit_docs">Подать документы</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
